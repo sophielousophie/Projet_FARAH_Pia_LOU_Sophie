@@ -1,5 +1,6 @@
 package org.formation.projetproxibanque.service;
 
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.formation.projetproxibanque.dto.ClientCreateDto;
 import org.formation.projetproxibanque.dto.ClientDto;
@@ -22,5 +23,11 @@ public class ClientService {
         Client clientEnregistre = clientRepository.save(client);
 
         return clientMapper.toDto(clientEnregistre);
+    }
+    public List<ClientDto> getAllClients() {
+        return clientRepository.findAll()
+                .stream()
+                .map(clientMapper::toDto)
+                .toList();
     }
 }

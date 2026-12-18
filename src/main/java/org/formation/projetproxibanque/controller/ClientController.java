@@ -7,6 +7,8 @@ import org.formation.projetproxibanque.dto.ClientDto;
 import org.formation.projetproxibanque.service.ClientService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
 
 @RestController
 @RequestMapping("/api/clients")
@@ -19,5 +21,9 @@ public class ClientController {
     @ResponseStatus(HttpStatus.CREATED)
     public ClientDto creerClient(@Valid @RequestBody ClientCreateDto dto) {
         return clientService.creerClient(dto);
+    }
+    @GetMapping
+    public List<ClientDto> getAllClients() {
+        return clientService.getAllClients();
     }
 }
