@@ -20,7 +20,9 @@ C'était très dense, nous n'avons pas réussi à tout finir, les actions sur le
 On a généré surtout lorsque nous avions rencontré des erreurs, pour l'audit, que nous n'avons pas fini. Dans le service, nous nous sommes aidé de l'IA pour générer la logique dans service.
 
 Tester l'API avec cURL:
+
 L'application doit être démarrée sur http://localhost:8080.
+
 Clients:
 
 GET /api/clients : lister les clients.
