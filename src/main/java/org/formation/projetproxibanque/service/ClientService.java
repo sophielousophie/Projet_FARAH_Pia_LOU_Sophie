@@ -1,4 +1,26 @@
 package org.formation.projetproxibanque.service;
 
+import lombok.RequiredArgsConstructor;
+import org.formation.projetproxibanque.dto.ClientCreateDto;
+import org.formation.projetproxibanque.dto.ClientDto;
+import org.formation.projetproxibanque.entity.Client;
+import org.formation.projetproxibanque.mapper.ClientMapper;
+import org.formation.projetproxibanque.repository.ClientRepository;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
 public class ClientService {
+
+    private final ClientRepository clientRepository;
+    private final ClientMapper clientMapper;
+
+    public ClientDto creerClient(ClientCreateDto dto) {
+
+        Client client = clientMapper.toEntity(dto);
+
+        Client clientEnregistre = clientRepository.save(client);
+
+        return clientMapper.toDto(clientEnregistre);
+    }
 }
