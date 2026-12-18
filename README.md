@@ -22,15 +22,27 @@ On a généré surtout lorsque nous avions rencontré des erreurs, pour l'audit,
 Tester l'API avec cURL:
 L'application doit être démarrée sur http://localhost:8080.
 Clients:
+
 GET /api/clients : lister les clients.
+
 GET /api/clients/1 : consulter un client.
+
 POST /api/clients : enregistrer un client.
+
 PUT /api/clients/1 : modifier un client.
+
 Comptes:
+
 POST /api/comptes/courant : créer un compte courant.
+
 POST /api/comptes/epargne : créer un compte épargne.
+
 GET /api/comptes/{numero} : consulter un compte.
+
 GET /api/clients/1/comptes : consulter les comptes d'un client.
+
 Virements:
+
 POST /api/virements/verifier : vérifier si un virement est autorisé.
+
 POST /api/virements : effectuer un virement.
