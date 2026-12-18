@@ -51,13 +51,13 @@ public class ClientService {
                         HttpStatus.NOT_FOUND,
                         "Client introuvable"
                 ));
-
         client.setNom(dto.getNom());
         client.setPrenom(dto.getPrenom());
         client.setAdresse(dto.getAdresse());
         client.setCodePostal(dto.getCodePostal());
         client.setVille(dto.getVille());
         client.setTelephone(dto.getTelephone());
+        client.setTypeClient(dto.getTypeClient());
 
         Client clientModifie = clientRepository.save(client);
 

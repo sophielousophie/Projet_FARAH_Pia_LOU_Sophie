@@ -29,4 +29,8 @@ public class Client {
     private String codePostal;
     private String ville;
     private String telephone;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private TypeClient typeClient;
 }

@@ -1,11 +1,11 @@
 package org.formation.projetproxibanque.dto;
-
 import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
-
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
+import org.formation.projetproxibanque.entity.TypeClient;
 
 @Getter
 @Setter
@@ -31,6 +31,10 @@ public class ClientCreateDto {
     @NotBlank(message = "Le téléphone est obligatoire")
     @Pattern(regexp = "0[1-9]\\d{8}", message = "Le téléphone doit contenir 10 chiffres et commencer par 01 à 09")
     private String telephone;
+
+
+    @NotNull(message = "Le type de client est obligatoire")
+    private TypeClient typeClient;
 }
 
 
