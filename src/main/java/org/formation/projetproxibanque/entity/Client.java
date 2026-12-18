@@ -1,6 +1,7 @@
 package org.formation.projetproxibanque.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
@@ -16,9 +17,11 @@ public class Client {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Le nom est obligatoire")
     @Column(nullable = false)
     private String nom;
 
+    @NotBlank(message = "Le prénom est obligatoire")
     @Column(nullable = false)
     private String prenom;
 
