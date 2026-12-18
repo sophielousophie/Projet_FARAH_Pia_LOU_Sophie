@@ -8,7 +8,7 @@ import org.formation.projetproxibanque.service.ClientService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
-
+import org.formation.projetproxibanque.dto.ClientUpdateDto;
 
 @RestController
 @RequestMapping("/api/clients")
@@ -30,5 +30,13 @@ public class ClientController {
     @GetMapping("/{id}")
     public ClientDto getClientById(@PathVariable Long id) {
         return clientService.getClientById(id);
+    }
+
+    @PutMapping("/{id}")
+    public ClientDto modifierClient(
+            @PathVariable Long id,
+            @Valid @RequestBody ClientUpdateDto dto
+    ) {
+        return clientService.modifierClient(id, dto);
     }
 }
