@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -83,5 +84,16 @@ public class CompteService {
                     HttpStatus.CONFLICT,
                     "Le client possède déjà ce type de compte");
         }
+    }
+
+
+    public List<CompteDto> getComptesByClientId(Long clientId) {
+
+        trouverClient(clientId);
+
+        return compteRepository.findByClientId(clientId)
+                .stream()
+                .map(compteMapper::toDto)
+                .toList();
     }
 }

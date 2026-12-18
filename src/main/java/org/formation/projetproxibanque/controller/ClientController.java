@@ -4,7 +4,9 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.formation.projetproxibanque.dto.ClientCreateDto;
 import org.formation.projetproxibanque.dto.ClientDto;
+import org.formation.projetproxibanque.dto.CompteDto;
 import org.formation.projetproxibanque.service.ClientService;
+import org.formation.projetproxibanque.service.CompteService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -16,6 +18,7 @@ import org.formation.projetproxibanque.dto.ClientUpdateDto;
 public class ClientController {
 
     private final ClientService clientService;
+    private final CompteService compteService;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -38,5 +41,12 @@ public class ClientController {
             @Valid @RequestBody ClientUpdateDto dto
     ) {
         return clientService.modifierClient(id, dto);
+    }
+
+    @GetMapping("/{id}/comptes")
+    public List<CompteDto> getComptesByClientId(
+            @PathVariable Long id) {
+
+        return compteService.getComptesByClientId(id);
     }
 }
