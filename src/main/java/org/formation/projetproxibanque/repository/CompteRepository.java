@@ -1,4 +1,11 @@
 package org.formation.projetproxibanque.repository;
 
-public class CompteRepository {
+import org.formation.projetproxibanque.entity.Compte;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface CompteRepository extends JpaRepository<Compte, String> {
+
+    List<Compte> findByClientId(Long clientId);
 }
