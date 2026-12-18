@@ -8,6 +8,9 @@ import org.formation.projetproxibanque.entity.Client;
 import org.formation.projetproxibanque.mapper.ClientMapper;
 import org.formation.projetproxibanque.repository.ClientRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+
 
 @Service
 @RequiredArgsConstructor
@@ -33,7 +36,10 @@ public class ClientService {
 
     public ClientDto getClientById(Long id) {
         Client client = clientRepository.findById(id)
-                .orElseThrow(()->new RuntimeException("Client introuvable"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Client introuvable"
+                ));
 
         return clientMapper.toDto(client);
     }
