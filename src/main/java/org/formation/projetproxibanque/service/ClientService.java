@@ -30,4 +30,11 @@ public class ClientService {
                 .map(clientMapper::toDto)
                 .toList();
     }
+
+    public ClientDto getClientById(Long id) {
+        Client client = clientRepository.findById(id)
+                .orElseThrow(()->new RuntimeException("Client introuvable"));
+
+        return clientMapper.toDto(client);
+    }
 }

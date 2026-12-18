@@ -26,4 +26,9 @@ public class ClientController {
     public List<ClientDto> getAllClients() {
         return clientService.getAllClients();
     }
+
+    @GetMapping("/{id}")
+    public ClientDto getClientById(@PathVariable Long id) {
+        return clientService.getClientById(id);
+    }
 }
